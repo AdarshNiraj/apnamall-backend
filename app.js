@@ -1,5 +1,6 @@
 import dotenv from "dotenv";
 import express from "express";
+import cors from "cors";   // ✅ ADD
 import connectDB from "./config/connect.js";
 import userRoutes from "./routes/user.js";
 import categoryRoutes from "./routes/category.js";
@@ -12,6 +13,7 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+app.use(cors()); // ✅ ADD
 app.use(express.json());
 
 // ✅ Test route
